@@ -24,10 +24,25 @@ enum Command {
 }
 
 mod my_module {
+    //use std::intrinsics::compare_bytes;
+
     use super::Command;
 
     // TODO: Complete the function as described above.
-    // pub fn transformer(input: ???) -> ??? { ??? }
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut output = Vec::new();
+
+        for (s, cmd) in input {
+            let new_string = match cmd {
+                Command::Uppercase => s.to_uppercase(),
+                Command::Trim => s.trim().to_string(),
+                Command::Append(n) => s + &"bar".repeat(n),
+            };
+            output.push(new_string);
+        }
+
+        output
+    }
 }
 
 fn main() {
@@ -39,6 +54,7 @@ mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
     // use ???;
     use super::Command;
+    pub use super::my_module::transformer as transformer;
 
     #[test]
     fn it_works() {
